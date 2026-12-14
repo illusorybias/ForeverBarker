@@ -2,6 +2,12 @@
 
 All notable changes to **ForeverBarker** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.1.0.01 (2026-12-14 — Hotfix: Native Blizzard LFG Side Tabs & Seamless Tab Switching)
+
+- **Native Blizzard LFG Side Tab Geometry, Beveled Art & Seamless Switching (`ForeverBarkerUI.lua`):**
+  - Upgraded shared `_G.IllusoryBiasLFGSideTabs` (`rev = 2`) to dynamically clone Blizzard's exact native right-edge LFG side-tab width, height, and vertical gap (fallback `46x48`, `5px` gap), stacking seamlessly below Blizzard's native tabs & `ForeverPort` (`order = 1` / `order = 2`).
+  - Replaced the small `36x36` square with native dark beveled frame art, scaled `0.72x` cropped icons, `ButtonHilight-Square` hover highlight, bright golden-yellow active selection border/glow, and zero-taint `HookScript("OnClick")` switching across all native LFG tabs!
+
 ## 1.1.0 (2026-12-14 — First-Class Lockpicking, Match My Bags, Multi-Facet Filters & Parity Polish)
 
 - **First-Class Lockpicking (`1-300` Live Skill + Lockbox Tiers + Dungeon Doors):**

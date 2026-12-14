@@ -2,7 +2,7 @@
 ## Title: |cff00aeffForeverBarker|r |cfff5a623[WoW Forever - IllusoryBias]|r
 ## Notes: Live Bank Barker, Enchanter & Master Crafter Marketplace with auto profession/enchant book scanning, verified Forever 1.60.1 cooldown tracking, on-demand book browsing, Pin Crafter waypoints, stacked Group Finder native embed, two-way 1-5 star ratings & bounded Top-100 pure-Lua graphs. Exclusively for WoW: Forever (1.60.1 / Interface 16001). By IllusoryBias.
 ## Author: IllusoryBias
-## Version: 1.1.0
+## Version: 1.1.0.01
 ## Group: WOWEngine
 ## Category: Professions
 ## IconTexture: Interface\AddOns\ForeverBarker\Media\ForeverBarker-Icon
