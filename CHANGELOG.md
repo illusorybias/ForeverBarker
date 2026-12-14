@@ -2,6 +2,13 @@
 
 All notable changes to **ForeverBarker** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.1.0.02 (2026-12-14 — Emergency Hotfix: Preserve Full Space-Separated wireName on Whisper/Invite/Book — ERR-073)
+
+- **Fixed `ERR-073` (`No player named '<FirstWord>' is currently playing.` on Two-Word WoW: Forever Character Names in `ForeverBarkerCore.lua` & `ForeverBarkerUI.lua`):**
+  - Fixed `ParseNameParts()` / `NormalizeName()` to strip ONLY `-Realm` while preserving full space-separated character names (`"Blood Moon-Forever"` -> `wireName = "Blood Moon"`, NEVER `"Blood"` or `"Blood-Moon"`) across `SendChatMessage`, `SendAddonMessage`, `InviteUnit`, `RequestCraft`, `BOOKREQ`/`BOOKCHUNK`, handshakes, trades, and ratings.
+  - Keyed remote sellers by `wireName:lower()` so two distinct players sharing a first word (e.g., `"Blood Fang"` vs. `"Blood Moon"`) NEVER collide, while adding a compact `UnitGUID("player")` tag (`B|` field `20`) for collision-free self-echo deduplication.
+  - Strictly separated visual display (`GetDisplayName(seller)`) from network routing (`seller.wireName`).
+
 ## 1.1.0.01 (2026-12-14 — Hotfix: Native Blizzard LFG Side Tabs & Seamless Tab Switching)
 
 - **Native Blizzard LFG Side Tab Geometry, Beveled Art & Seamless Switching (`ForeverBarkerUI.lua`):**
