@@ -2,6 +2,13 @@
 
 All notable changes to **ForeverBarker** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.1.0.03 (2026-12-14 — P0 Hotfix: Passive Trade Gold Verification & 300s Post-Order Window — ERR-081)
+
+- **Fixed `ERR-081` Passive Trade Gold Not Tracked on Buyer or Crafter (`ForeverBarkerCore.lua`):**
+  - **Eliminated `TRADE_CLOSED` Zero-Wipe Race:** Locked `playerCopper` / `targetCopper` snapshots on `TRADE_ACCEPT_UPDATE(1, 1)` (supporting `1`/`true`) and immediately set `tradeState.closed = true` on `TRADE_CLOSED` so post-close zero resets from `TRADE_MONEY_CHANGED` / `TRADE_ACCEPT_UPDATE(0, 0)` can NEVER wipe captured copper before `UI_INFO_MESSAGE(errType, "Trade complete.")` arrives!
+  - **Expanded Trade Events, Full Name Resolution & Fallback Commit:** Registered `TRADE_PLAYER_ITEM_CHANGED` & `TRADE_TARGET_ITEM_CHANGED`, resolved full space-separated partner names via `UnitFullName("NPC")` / `UnitName("NPC")` / `TradeFrameRecipientNameText` / `target`, checked BOTH `arg2` and `arg1` on `UI_INFO_MESSAGE`, and added a `0.35s` `TRADE_CLOSED` fallback commit (`committed` + `seq` guards prevent double-counting).
+  - **300-Second `recentInteractions` Window + Manual-Accept Crafter Recovery + Live Seller Match:** Tracks post-completion and manual-accept trades cleanly within 5 minutes, updates BOTH `goldSpentCopper`/`paidOrders` (or `goldEarnedCopper`/`paidCrafts`) AND BOTH `topSpenders` & `topEarners` leaderboards, and prints verified chat confirmation immediately.
+
 ## 1.1.0.02 (2026-12-14 — Emergency Hotfix: Preserve Full Space-Separated wireName on Whisper/Invite/Book — ERR-073)
 
 - **Fixed `ERR-073` (`No player named '<FirstWord>' is currently playing.` on Two-Word WoW: Forever Character Names in `ForeverBarkerCore.lua` & `ForeverBarkerUI.lua`):**
