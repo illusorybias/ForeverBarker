@@ -1,6 +1,11 @@
 # ForeverBarker — Crafter, Enchanter & Cooldown Marketplace (WoW: Forever 1.60.1)
 
+[![CurseForge](https://img.shields.io/badge/CurseForge-1874152-f16436?logo=curseforge)](https://www.curseforge.com/wow/addons/foreverbarker) [![WoW: Forever](https://img.shields.io/badge/WoW%3A%20Forever-1.60.1%20(16001)-00aeff)](https://www.curseforge.com/wow/addons/foreverbarker) [![License: MIT](https://img.shields.io/badge/License-MIT-f5a623)](LICENSE)
+
 **ForeverBarker** is a 100% free, MIT-licensed, Blizzard TOS-compliant Bank Barker, Enchanter & Master Crafter Marketplace built exclusively for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** by **IllusoryBias**.
+
+- **CurseForge:** [ForeverBarker on CurseForge (`1874152`)](https://www.curseforge.com/wow/addons/foreverbarker)
+- **GitHub:** [illusorybias/ForeverBarker](https://github.com/illusorybias/ForeverBarker)
 
 Stop spamming Trade chat — let crafters passively scan their profession & enchanting books, broadcast live availability & verified WoW: Forever `1.60.1` craftable cooldowns on a hidden faction P2P channel, and connect directly with buyers via 1-click **Pin Crafter**, **View Full Book**, **Request Craft**, passive trade gold verification, and two-way Uber `1–5 ★` ratings.
 

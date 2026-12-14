@@ -9,6 +9,7 @@
 ## SavedVariables: ForeverBarkerDB
 ## OptionalDeps: WOWEngine, ForeverPort, TomTom
 ## AddonCompartmentFunc: ForeverBarker_OnAddonCompartmentClick
+## X-Curse-Project-ID: 1874152
 
 IllusoryBiasHub.lua
 ForeverBarkerData.lua
