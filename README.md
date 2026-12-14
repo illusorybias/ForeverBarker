@@ -11,7 +11,9 @@ Stop spamming Trade chat — let crafters passively scan their profession & ench
 
 ## Key Features
 
-- **Passive Auto Profession & Enchant Book Scanner:** Scans `TRADE_SKILL_SHOW` (all professions) and `CRAFT_SHOW` (Enchanting) with zero loot lag, plus Rogue Lockpicking detection.
+- **First-Class Lockpicking (`1-300`), `Match My Bags` & Dungeon Doors (v1.1.0):** Passively broadcasts exact live Rogue Lockpicking skill (`1-300`) and optional **Dungeon Doors** toggle (`SM 175 / BRD 280 / Scholo 280 / Strat & DM 300`). Includes **`Lockpicking`** filter + skill tier bar (`Any | 70+ | 125+ | 175+ | 225+ | 250+ | 300`), 1-click **`Match My Bags`** lockbox auto-scanner (zero loot lag!), and **`Top Lockpickers`** Top-100 stats.
+- **Stackable Multi-Facet Buyer Filters & Clickable Sortable Headers (v1.1.0):** Combine **10 Service Categories** (`All`, `Enchants`, `Lockpicking`, `Cooldowns`, `Alchemy`, `Smithing`, `Tailoring`, `LW`, `Eng`, `Cooking`) with stackable **`My City Only`**, **`Free/Tips`**, **`4+ Stars`**, and **`Auto-Accept`** toggles, smart search, and clickable **ASC/DESC sortable headers** synced across BOTH the Full Window and Native LFG Embed!
+- **Passive Auto Profession & Enchant Book Scanner:** Scans `TRADE_SKILL_SHOW` (all professions) and `CRAFT_SHOW` (Enchanting) with zero loot lag, plus live Rogue Lockpicking skill (`1-300`).
 - **Verified WoW: Forever `1.60.1` Craftable Cooldown Tracker:** Tracks live readiness for `Transmute: Arcanite` (`17187`, 47h), `Transmute: Legionite` (`1317279`, 47h), `Mooncloth` (`18560`, 95h), `Salt Shaker` (`15846`, 71h), plus Essence & short Alchemy transmutes.
 - **Hidden Faction P2P Network & On-Demand Book Query:** Broadcasts compact (`<= 254` byte) presence beacons on `ForeverBarkerH` / `ForeverBarkerA` + `BOOKREQ` / `BOOKCHUNK` on-demand whisper queries so buyers can search a crafter's full book with zero broadcast spam.
 - **Buyer Power Tools:** Search across all online crafters by recipe, enchant, cooldown, or city; **`Pin`** crafters directly onto the World Map / Minimap (`C_Map.SetUserWaypoint` + TomTom `/way`); **`Book`** opens the live searchable Full Book Drawer; **`Invite`** sends a verified nonce whisper + party invite.
@@ -24,8 +26,11 @@ Stop spamming Trade chat — let crafters passively scan their profession & ench
 ## Slash Commands
 
 - `/fb` or `/foreverbarker` — Open Live Crafter Marketplace
+- `/fb lock` — Open Marketplace filtered directly to Lockpicking
+- `/fb bags` — Run 1-click Match My Bags lockbox scanner
 - `/fb bark` — Toggle Open for Business / Close Shop
 - `/fb stats` — Open Top-100 Leaderboards & Pure-Lua Bar Graphs
+- `/fb fullname` — Toggle showing Full / 2nd Name (default OFF: single name only)
 - `/fb beacon` — Toggle On-Screen Live Barker Status Pill
 - `/fb theme` — Toggle IllusoryBias Navy & Gold / Standard WoW theme
 - `/fb separate` — Toggle keeping a separate standalone minimap icon

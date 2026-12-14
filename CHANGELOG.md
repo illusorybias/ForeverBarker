@@ -2,6 +2,21 @@
 
 All notable changes to **ForeverBarker** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.1.0 (2026-12-14 — First-Class Lockpicking, Match My Bags, Multi-Facet Filters & Parity Polish)
+
+- **First-Class Lockpicking (`1-300` Live Skill + Lockbox Tiers + Dungeon Doors):**
+  - Passively reads Rogue exact live **Lockpicking skill (`1-300`)** via `GetSkillLineInfo()` (safe `pcall` fallback to `IsSpellKnown(1804)`), broadcasting `lpSkill`, `lockpickDoors` toggle (`SM 175 / BRD 280 / Scholo 280 / Strat 300 / DM 300`), and `boxesPicked` inside the compact `<= 254B` P2P beacon!
+  - Displays `[Lock 300]` / `[Lock 225 - Doors]` across the Live Marketplace & Native LFG Embed, with **`Lockpicking`** as a first-class service pill + **Lockbox Skill Tier Sub-Filter** (`Any | 70+ | 125+ | 175+ | 225+ | 250+ | 300`).
+  - Added **1-Click `Match My Bags`** button (`/fb bags`, runs strictly on click — ZERO loot lag!) scanning player bags for locked lockboxes/chests via verified WoW: Forever `1.60.1` lockbox skill tiers + tooltip `Locked` / `Requires Lockpicking` detection, auto-selecting `Lockpicking` + required minimum skill tier, and pre-filling the request whisper with exact box name & required skill!
+  - Added **Lockpicking Analytics** in `ForeverBarkerStatsUI.lua`: `Boxes Picked`, **`Top Lockpickers`** Top-100 tab, Lockpicking Tips/Gold, and Rogue-gold Lockpicking bar in `By Profession` graph (all bounded `<= 55 KB`).
+- **Stackable Multi-Facet Buyer Filters (Synced Across Full Window & Native LFG Embed):**
+  - **10 Service Categories:** `All` | `Enchants` | `Lockpicking` | `Cooldowns` | `Alchemy` | `Smithing` | `Tailoring` | `LW` | `Eng` | `Cooking`.
+  - **Composable Stackable Toggles:** `My City Only`, `Free/Tips`, `4+ Stars`, and `Auto-Accept` stack cleanly with ANY service category + smart search matching recipes, enchants, cooldowns, lockboxes, numeric skill thresholds (`"225"`), crafters, and cities.
+- **`ForeverPort` Polish Parity & 2D Bounding-Box Audit:**
+  - Added clickable **ASC <-> DESC Sortable Column Headers** (`[^]` / `[v]`, zero Unicode tofu boxes) synced across Full Window & LFG Embed (`sortKey`, `sortAsc`).
+  - Added **Single-Name Canonical Dedupe** + opt-in **`Show Full / 2nd Name (when allowed)`** preference (`/fb fullname`, `ERR-070` parity) + Local Private Ignore manager in Seller Settings.
+  - Verified mathematically via automated 2D bounding-box audit across all panels: **`0` overlapping widgets** and **`0` panel overflows**.
+
 ## 1.0.0 (2026-12-14)
 
 - **Initial Full Release (`Interface 16001`):**
