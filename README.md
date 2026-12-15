@@ -11,6 +11,7 @@ Stop spamming Trade chat — let crafters passively scan their profession & ench
 
 ## Key Features
 
+- **4-Step Interactive Quick-Start Guide (v1.2.0):** Clean walkthrough covering the live directory, `/fb bags` Match My Bags, opening your shop, and verified trade ratings — re-open anytime via **`? Guide`** or `/fb guide`!
 - **First-Class Lockpicking (`1-300`), `Match My Bags` & Dungeon Doors (v1.1.0):** Passively broadcasts exact live Rogue Lockpicking skill (`1-300`) and optional **Dungeon Doors** toggle (`SM 175 / BRD 280 / Scholo 280 / Strat & DM 300`). Includes **`Lockpicking`** filter + skill tier bar (`Any | 70+ | 125+ | 175+ | 225+ | 250+ | 300`), 1-click **`Match My Bags`** lockbox auto-scanner (zero loot lag!), and **`Top Lockpickers`** Top-100 stats.
 - **Stackable Multi-Facet Buyer Filters & Clickable Sortable Headers (v1.1.0):** Combine **10 Service Categories** (`All`, `Enchants`, `Lockpicking`, `Cooldowns`, `Alchemy`, `Smithing`, `Tailoring`, `LW`, `Eng`, `Cooking`) with stackable **`My City Only`**, **`Free/Tips`**, **`4+ Stars`**, and **`Auto-Accept`** toggles, smart search, and clickable **ASC/DESC sortable headers** synced across BOTH the Full Window and Native LFG Embed!
 - **Passive Auto Profession & Enchant Book Scanner:** Scans `TRADE_SKILL_SHOW` (all professions) and `CRAFT_SHOW` (Enchanting) with zero loot lag, plus live Rogue Lockpicking skill (`1-300`).
@@ -26,6 +27,7 @@ Stop spamming Trade chat — let crafters passively scan their profession & ench
 ## Slash Commands
 
 - `/fb` or `/foreverbarker` — Open Live Crafter Marketplace
+- `/fb guide` — Open the 4-Step Interactive Quick-Start Guide
 - `/fb lock` — Open Marketplace filtered directly to Lockpicking
 - `/fb bags` — Run 1-click Match My Bags lockbox scanner
 - `/fb bark` — Toggle Open for Business / Close Shop

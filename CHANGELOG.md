@@ -2,6 +2,13 @@
 
 All notable changes to **ForeverBarker** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.2.0 (2026-12-15 — Simple 4-Step Interactive Quick-Start Guide & Suite Guide API — FU-107)
+
+- **Simple 4-Step Interactive Walkthrough (`ForeverBarkerGuideFrame` — `ForeverBarkerCore.lua`, `ForeverBarkerUI.lua`):**
+  - Added a clean, draggable, dual-theme **`ForeverBarkerGuideFrame`** (`HIGH` strata, `SetToplevel(true)`, `0` overlaps) walking players through: (1) Live City Crafter, Enchanter & Lockpicking Directory + LFG Side Tab, (2) Searching, 1-Click `/fb bags` Match My Bags & 4 Stackable Filters, (3) Opening Shop, Passive Book Scans & 6-Gate Auto-Accept, and (4) Verified Trade Gold, 1-5 Star Ratings & Core Commands with 1-click **`Open Barker Settings`** and **`Match My Bags`** launchers.
+  - Added **`? Guide`** tab button, **`/fb guide`** slash command, `ForeverBarker Guide` in `IllusoryBiasHub`, and unified **`ForeverBarker:ShowGuide(step)`** API for 1-click launching from **`WOWEngine v1.62.0`**'s Core Tutorial Hub.
+  - Added smart first-open standalone guard (`settings.guideSeen`, `"Don't show automatically again"` checkbox; auto-skips when hosted inside `WOWEngine` for zero login-spam popups!).
+
 ## 1.1.0.03 (2026-12-14 — P0 Hotfix: Passive Trade Gold Verification & 300s Post-Order Window — ERR-081)
 
 - **Fixed `ERR-081` Passive Trade Gold Not Tracked on Buyer or Crafter (`ForeverBarkerCore.lua`):**
