@@ -2,6 +2,15 @@
 
 All notable changes to **ForeverBarker** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.4.0 (2026-12-20 — Scanned Professions Overview, Per-Profession Drill-Down & Starvation-Free Book Sync — FU-114, ERR-097)
+
+- **Two-Level Scanned Professions Overview -> Per-Profession Drill-Down (`FU-114` — `ForeverBarkerUI.lua`, `ForeverBarkerCore.lua`):**
+  - **Scanned Professions Overview:** Clicking **`View My Scanned Book`** (or opening a seller's book with Live Market set to `All`/`Cooldowns`/`Lockpicking`) opens a clean **Scanned Professions Overview** displaying one card per scanned profession (icon, name, `(N Scanned Recipes)`, ready cooldown tags, 2–3 sample recipes, **`Open Book >`** button) instead of one giant combined table. Hosts also see learned-but-unscanned professions (`0 Scanned — open the <Prof> window once`) with a 1-click **`Scan Now`** button, plus Quick View shortcuts (**`All Combined (N)`**, **`Gear Upgrades`**, **`BiS Enchants`**, **`BiS Food`**).
+  - **Context-Aware Drill-Down & Dynamic Profession Strip:** Buyers opening **`Book`** while Live Market is filtered to a profession (e.g. `Enchants`) land directly in that profession's drill-down (showing ONLY Enchanting recipes!) with a 1-click **`< Professions`** back button. The drill-down strip dynamically shows ONLY professions scanned on that crafter with counts + **`All (N)`**; smart pills (`BiS Enchants`, `BiS Food`, `Gear Upgrades`) auto-switch the profession filter cleanly.
+  - **Cross-Profession Search & Own-Book `Link` Button:** Typing in Search always spans ALL scanned professions (clearing Search returns automatically to Overview when opened in Overview), and hovering/clicking **`Link`** on your own book inserts the clickable recipe link into your active chat editbox (or prints it locally).
+- **Fixed `ERR-097` (Remote Book Transfer Starvation — `ForeverBarkerCore.lua`):**
+  - Replaced hash-order `pairs(books)` + flat `60`-recipe cap in `SendBookChunksToBuyer()` with backwards-compatible **`BOOKPROFS|<PROF:COUNT;...>`** summary (canonical `Data.PROFESSIONS` order, `<= 140B`) + **`BOOKREQ|<query>|<profKey?>`** + 3-mode starvation-free selection: single-profession drill-down (up to `150` recipes), cross-profession search (up to `100` matches), and initial round-robin across ALL scanned professions (up to `120` recipes so no single profession ever starves another!). Remaps `BOOKMETA` indices cleanly on single-profession append while keeping `BOOKCHUNK` (`profKey~name~mats`) 100% compatible with `v1.2.0.x`/`v1.3.0` peers.
+
 ## 1.3.0 (2026-12-20 — Profession Icons & Sortable Craft Book, Native Tooltips & Gear Compare, BiS Enchants/Food Filters & Buyer-Only Chat Monitor — FU-112)
 
 - **Feature A — Profession Icons & Alphabetical Sorting (`ForeverBarkerData.lua`, `ForeverBarkerUI.lua`):**
