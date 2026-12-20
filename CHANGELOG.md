@@ -2,6 +2,17 @@
 
 All notable changes to **ForeverBarker** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.5.0 (2026-12-20 — Any-Zone Barking, Auto-City Turn-On, Auto-Pause/Resume & ForeverPort-Style Status Pill — FU-115, ERR-099)
+
+- **Fixed `ERR-099` (Barking Shutting Off Permanently Outside Cities on Combat or Instance Entry — `ForeverBarkerCore.lua`):**
+  - Removed permanent `StopBarking()` calls on `PLAYER_REGEN_DISABLED` outside cities and `PLAYER_ENTERING_WORLD`/`ZONE_CHANGED_NEW_AREA` inside instances.
+  - Added unified `FB:EvaluateZoneAndPauseState`, `FB:GetBarkingBlockReason`, and `FB:IsBarkingLive`: barking now **stays armed in ANY zone**, cleanly **pauses** during Combat, Flight Paths (`PLAYER_CONTROL_LOST` / `UnitOnTaxi` + `1.5s` landing watcher & `PLAYER_CONTROL_GAINED` `0.6s` settle check), or Instances (unlisting via `BO|1` during flights/instances), and **automatically resumes** broadcasting with updated zone/coords as soon as combat ends, the flight lands, or you exit the instance!
+  - Removed the artificial city/rested-only restriction from the buyer-only Trade/General chat lead monitor (`CanMonitorChatLeadsNow`) and verified-buyer auto-accept (`HandlePartyInviteRequest`) so both work seamlessly in any open-world zone whenever `FB:IsBarkingLive()` is true (all safety gates — combat, instance, flight, raid, party leader `< 5`, 15s nonce, min-star, and local ignore — remain strictly enforced).
+- **Auto-Turn On in Cities & Hubs + ForeverPort-Style On-Screen Status Pill (`FU-115` — `ForeverBarkerCore.lua`, `ForeverBarkerUI.lua`, `ForeverBarkerData.lua`):**
+  - Added **`autoBarkInCity`** (default **ON**, checkbox in `Barker & Settings` + `/fb autobark`) which automatically turns barking **ON** whenever entering any major city or WoW: Forever hub (`Orgrimmar`, `Thunder Bluff`, `Undercity`, `Stormwind City`/`Stormwind`, `Ironforge`, `Darnassus`, `Silvermoon City`, `The Exodar`, `Booty Bay`, `Gadgetzan`, `Everlook`, `Ratchet`, `Zephras Isle`, `Shen'dar Village`, `Valanaar`, `The Riverglades`, `Farholde Keep`, `Rog'mar`, `Mount Hyjal`, `Malorne's Retreat`) if the character has scanned recipes or Lockpicking skill — while respecting manual close (`_manualClosedCity`) until leaving that city.
+  - Rebuilt **`ForeverBarkerBeaconPill`** (`42px` tall, `264–368px` auto-fit width, single-line locked `LockSingleLine`) to match `ForeverPort`'s host pill with all 5 clear states: **`LIVE`** (green dot), **`PAUSED_COMBAT`** (amber), **`PAUSED_FLIGHT`** (amber), **`PAUSED_INSTANCE`** (amber), and **`STANDBY`** (slate dot when recipes/lockpicking are ready so you can toggle ON in ANY zone!).
+  - **1-Click Pill Controls:** **Right-Click** (or **Shift+Click**) toggles Barking **ON/OFF** in **ANY zone** (even arms during combat/flight/instance and auto-resumes when clear); **Left-Click** opens Market (when live) or Barker & Settings (when standby); **Drag** saves position.
+
 ## 1.4.0.01 (2026-12-20 — Hotfix: Eliminate Red/Unusable & Above-Level Items from Gear Upgrades Filter — ERR-098)
 
 - **Fixed `ERR-098` (Gear Upgrades Showing Red / Unusable & Above-Level Items — `ForeverBarkerCore.lua`, `ForeverBarkerUI.lua`):**
