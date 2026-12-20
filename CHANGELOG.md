@@ -2,6 +2,13 @@
 
 All notable changes to **ForeverBarker** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.2.0.01 (2026-12-19 — P0 Hotfix: Interface 16001 CRAFT_SHOW Load Crash & C_TradeSkillUI Fallback — ERR-091)
+
+- **Fixed P0 `ERR-091` (`ForeverBarker` Failing to Load / Invisible on Interface `16001` — `ForeverBarkerCore.lua`, `ForeverBarkerUI.lua`):**
+  - **Root Cause:** Bare unprotected `evtFrame:RegisterEvent("CRAFT_SHOW")` at `ForeverBarkerCore.lua:2021` threw `Attempt to register unknown event "CRAFT_SHOW"` on the WoW `12.0` (`Interface 16001`) engine at load time, aborting `ForeverBarkerCore.lua` before `PLAYER_LOGIN` (`FB:GetDB()`), `_G.ForeverBarker`, `NS.ForeverBarker`, and `NS:RegisterSuiteModule("ForeverBarker", ...)` — causing `ForeverBarkerUI.lua` & `ForeverBarkerStatsUI.lua` to early-return and hiding `ForeverBarker` completely from `/fb`, the Group Finder side tab, and `WOWEngine`'s Quick Menu / Matrices Hub.
+  - **Fix:** Wrapped every `evtFrame:RegisterEvent(...)` call in `ForeverBarkerCore.lua` with `SafeRegisterEvent` (`pcall`) and protected `lfgWatch:RegisterEvent(...)` in `ForeverBarkerUI.lua` via `pcall`.
+  - **Native `16001` Profession & Enchanting Book Scan Fallback:** Added `pcall`-shielded `C_TradeSkillUI` (`GetBaseProfessionInfo`, `GetAllRecipeIDs`, `GetRecipeInfo`, `GetRecipeSchematic`) fallback inside `FB:ScanTradeSkillBook()` so profession & Enchanting recipe books scan reliably on `Interface 16001` where `CRAFT_SHOW` does not exist.
+
 ## 1.2.0 (2026-12-15 — Simple 4-Step Interactive Quick-Start Guide & Suite Guide API — FU-107)
 
 - **Simple 4-Step Interactive Walkthrough (`ForeverBarkerGuideFrame` — `ForeverBarkerCore.lua`, `ForeverBarkerUI.lua`):**
