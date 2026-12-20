@@ -2,6 +2,27 @@
 
 All notable changes to **ForeverBarker** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.3.0 (2026-12-20 — Profession Icons & Sortable Craft Book, Native Tooltips & Gear Compare, BiS Enchants/Food Filters & Buyer-Only Chat Monitor — FU-112)
+
+- **Feature A — Profession Icons & Alphabetical Sorting (`ForeverBarkerData.lua`, `ForeverBarkerUI.lua`):**
+  - Added verified WoW icons to all 8 professions (`Enchanting`, `Alchemy`, `Blacksmithing`, `Tailoring`, `Leatherworking`, `Engineering`, `Cooking`, `Lockpicking`) rendered inline in the Live Market & Craft Book filter strip.
+  - Fixed Live Market **`Professions & Lock/CDs`** column sorting to sort alphabetically by primary profession (`Data:GetPrimaryProfSortKey`, ASC/DESC `[^]`/`[v]`).
+  - Upgraded **`ForeverBarkerBookDrawer`** (`560×500`, `11` rows, `0` overlaps) with `24×24` per-row recipe/item icons, profession icon filter pills, and clickable sortable column headers (`Recipe / Item`, `Prof / Slot`, `Lvl`, `Fit / BiS`).
+  - Captured optional crafted output `itemID` (live `C_TradeSkillUI.GetRecipeSchematic().outputItemID` / `GetTradeSkillItemLink` ONLY — zero recipe-scroll IDs!), `spellID`/`recipeID`, and hyperlinks while keeping `BOOKCHUNK` (`profKey~name~mats`) 100% backwards-compatible via optional companion `BOOKMETA` packets (`<= 220B`).
+- **Feature B — Native Game Tooltips, Gear Compare & Gear Upgrades Filter (`ForeverBarkerCore.lua`, `ForeverBarkerUI.lua`):**
+  - Craft Book row hover now renders native Blizzard tooltips (`SetHyperlink` / `SetItemByID` / `SetSpellByID`) with ForeverBarker crafter rate/mats/verdict footer, plus automatic **`Compare Gear`** side-by-side comparison (`GameTooltip_ShowCompareItem`, Shift or toggle checkbox; cleanly hides `ShoppingTooltip1/2` on leave).
+  - Added class/level equip proficiency engine (`Data:CanPlayerEquipItem` incl. Lv 40 Mail/Plate unlock & red-text guard) and **`FB:EvaluateGearUpgrade`** comparing crafted outputs against equipped slots (dual Finger `11/12`, Trinket `13/14`, `2H` vs `MH+OH`) with **`+X% Upg`** badges and a 1-click **`Gear Upgrades`** filter pill.
+- **Feature C — Verified 1.60.1.71139 BiS Enchants Filter (`102` Enchants Across All 10 Slots):**
+  - Embedded all `102` live-verified WoW: Forever `1.60.1.71139` enchants across all 10 slots (including Forever's custom **Neck** slot 2 & **Off-Hand** slot 17 enchants, `Boots - Speed`, `2H Spellblasting`, `Mighty Healing Power`, `Bracer Greater Spellpower`, and Gloves school-power enchants).
+  - Scores enchants per player spec & compares against currently equipped gear enchants, badging **`BiS <Slot>`**, **`[OK] BiS On`**, and **`Alt <Slot>`** under the **`BiS Enchants`** filter pill.
+- **Feature D — Verified 1.60.1.71139 Food Filter & Level-Appropriate Sort (`118` Foods/Smoothies/Teas):**
+  - Embedded all `118` verified WoW: Forever `1.60.1.71139` buff foods, 6 custom Smoothies, 6 custom Teas, and Lv 55 raid feasts (`reqLevel 0–55`).
+  - Added **`BiS Food`** filter pill + **`My Level`** checkbox (default ON: `reqLevel <= UnitLevel("player")`), **`BiS Food`** spec-weighted badges, and sorting by `Lvl` / `Fit` / `Recipe`.
+- **Feature E — While-Hosting Buyer-Only Trade/General Chat Monitor + Auto-Invite (`ForeverBarkerCore.lua`, `ForeverBarkerUI.lua`):**
+  - Added opt-in while-hosting Trade/General monitor (`s.monitorChatLeads`, default ON, checkbox in `Barker & Settings` + `/fb chatleads`) active strictly while barking in a city/rested zone, out of combat/instances/raids, with party leader `< 5` gate, `180s` per-buyer CD, `6s` global CD, and jittered multi-host claim (`CL|<buyerKey>` over `FBARK1`) to prevent double-invites.
+  - **Strict 3-Stage Buyer-Only Classifier:** Stage A hard-rejects all seller ads (`WTS`, `selling`, `LFW`, `can craft/make`, `your mats`, `tips welcome`, `flat fee`, `PST`, `CD ready`, `300 <prof>` ads, `LFM`, guild ads, recipe-scroll trades, bare price lists, ForeverBarker echoes); Stage B requires explicit buyer crafting/enchant/xmute/lockpick intent (rejecting bare AH-style `WTB [BoE]`); Stage C verifies the host owns the recipe/lockbox skill AND any cooldown is ready!
+  - Auto-invites and sends a crisp `<= 254B` whisper (`ForeverBarker has found a <Class> in <Location> that can do <link>! Cost: <Rate> (<with your mats | with the host's mats>).`) with a 1-click fallback toast if blocked, and registers passive trade verification + ratings automatically.
+
 ## 1.2.0.02 (2026-12-20 — Hotfix: Per-Character UnitGUID Book Isolation, Interface 16001 Async Scan & Craft Book UI Polish — ERR-094)
 
 - **Fixed `ERR-094` (Cross-Alt Scanned Book Leak, Interface `16001` Async Profession Scan & Craft Book Row Overlap — `ForeverBarkerCore.lua`, `ForeverBarkerUI.lua`):**

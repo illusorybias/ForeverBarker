@@ -11,3 +11,7 @@ ignore:
   - LAUNCH_COPY.md
   - branding
   - branding/*
+  - docs
+  - docs/*
+  - promo
+  - promo/*
