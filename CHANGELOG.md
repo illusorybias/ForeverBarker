@@ -2,6 +2,13 @@
 
 All notable changes to **ForeverBarker** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.4.0.01 (2026-12-20 — Hotfix: Eliminate Red/Unusable & Above-Level Items from Gear Upgrades Filter — ERR-098)
+
+- **Fixed `ERR-098` (Gear Upgrades Showing Red / Unusable & Above-Level Items — `ForeverBarkerCore.lua`, `ForeverBarkerUI.lua`):**
+  - **Fixed Hidden Tooltip Owner Wipe (`ClearLines`):** Re-issued `SetOwner(WorldFrame, "ANCHOR_NONE")` immediately after `ClearLines()` in `ScanItemTooltipInfo`, `ScanEquippedEnchantLines`, and `InspectBagSlotLock` so repeated scans never return 0 lines.
+  - **Dual-Path Left + Right Red-Line & Profession-Skill Scanner:** Added native `C_TooltipInfo.GetItemByID`/`GetHyperlink` path (`leftColor` + `rightColor`) plus `GameTooltip` Left + Right (`TextLeft1..24` & `TextRight1..24`) scanning catching red armor/weapon subtypes (`Plate`, `Mail`, `Two-Handed Sword`, `Wand`), red class restrictions, red level lines, inline red hex codes, and viewer profession/specialization requirements (`FB:GetPlayerProfessionRanks`, e.g., `Requires Engineering (225)`, `Gnomish`/`Goblin Engineering`, `Armorsmith`/`Weaponsmith`, LW specializations).
+  - **Strict Output-ItemID, Uncached-Safe & Level-Gated Upgrades:** Restricted `FB:EvaluateGearUpgrade` strictly to numeric crafted output itemIDs (ignoring `|Henchant:`/`|Hspell:`/`|Htrade:` links), stopped uncached items from leaking as `reqLevel = 0` (`C_Item.RequestLoadItemDataByID` + debounced `GET_ITEM_INFO_RECEIVED` Book Drawer refresh at `0.00 ms` cost when closed), and enforced `fit.usableNow == true and isUpgrade == true and canEquip == true` in the **`Gear Upgrades`** filter regardless of the `My Level` checkbox! Above-level items now also color their `Lvl` column red when visible outside the `Gear Upgrades` filter.
+
 ## 1.4.0 (2026-12-20 — Scanned Professions Overview, Per-Profession Drill-Down & Starvation-Free Book Sync — FU-114, ERR-097)
 
 - **Two-Level Scanned Professions Overview -> Per-Profession Drill-Down (`FU-114` — `ForeverBarkerUI.lua`, `ForeverBarkerCore.lua`):**
