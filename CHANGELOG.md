@@ -2,6 +2,13 @@
 
 All notable changes to **ForeverBarker** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.2.0.02 (2026-12-20 — Hotfix: Per-Character UnitGUID Book Isolation, Interface 16001 Async Scan & Craft Book UI Polish — ERR-094)
+
+- **Fixed `ERR-094` (Cross-Alt Scanned Book Leak, Interface `16001` Async Profession Scan & Craft Book Row Overlap — `ForeverBarkerCore.lua`, `ForeverBarkerUI.lua`):**
+  - **Strict Per-Character `UnitGUID("player")` Isolation (`db.charBooks[guid]`):** Keyed every character's scanned profession books strictly by `UnitGUID("player")` (`FB:GetCharBookKey()`, `FB:GetMyBooks()`) and filtered against the active character's live learned professions (`GetSkillLineInfo` + `GetProfessions`) — completely eliminating cross-alt leakage across same-name alts (e.g. Leatherworking books leaking onto an Enchanter + Tailor alt!).
+  - **Reliable `Interface 16001` Async Profession & Enchanting Scans:** Registered `TRADE_SKILL_DATA_SOURCE_CHANGED`, `TRADE_SKILL_LIST_UPDATE`, and `NEW_RECIPE_LEARNED` via `SafeRegisterEvent`, stopped empty early ticks from throttling follow-up scans, added `C_Timer.After(0.30)` async settle scanning + `C_TradeSkillUI.GetChildProfessionInfo()` fallback, and added a 1-click **`Scan Open Book`** button right in `Barker & Settings` plus clear per-character empty-state guidance!
+  - **Zero-Overlap Craft Book Drawer & Clean Button Padding:** Increased `ForeverBarkerBookDrawer` height (`412px`) and row height (`28px`), anchored `mats` strictly below `name` with `SetWordWrap(false)` + `SetMaxLines(1)` + full wrapped reagent hover tooltip (fixing `Frost Leather Cloak` 2-line collision!), and widened **`View My Scanned Book`** (`168px`), **`Flat Craft Fee`** (`106px`), and **`Toggle Your/My Mats`** (`156px`) so every label sits cleanly inside its borders.
+
 ## 1.2.0.01 (2026-12-19 — P0 Hotfix: Interface 16001 CRAFT_SHOW Load Crash & C_TradeSkillUI Fallback — ERR-091)
 
 - **Fixed P0 `ERR-091` (`ForeverBarker` Failing to Load / Invisible on Interface `16001` — `ForeverBarkerCore.lua`, `ForeverBarkerUI.lua`):**
