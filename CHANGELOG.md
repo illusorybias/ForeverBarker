@@ -2,6 +2,13 @@
 
 All notable changes to **ForeverBarker** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.5.0.01 (2026-12-20 — Hotfix: Craft Book Drawer Row Spacing, Single-Line Mats Truncation & On-Screen Clamping — ERR-102)
+
+- **Fixed `ERR-102` (Craft Book Drawer Row / Mats Overlap & Off-Screen Right Edge — `ForeverBarkerUI.lua`):**
+  - Re-tuned **`ForeverBarkerBookDrawer`** drill-down table to `BOOK_ROWS = 10` rows of `30px` height (`32px` pitch, `y = -134..-452`), giving **`18px` crisp vertical clearance** above the `Prev/Next` pager bar (`y = -470..-490`).
+  - Anchored `r.name` (`TOPLEFT 30, -2`, `216×14`) and `r.mats` (`BOTTOMLEFT 30, 2`, `216×12`) independently inside `r:SetClipsChildren(true)` with `LockSingleLine` (`SetWordWrap(false)`, `SetNonSpaceWrap(false)`, `SetMaxLines(1)`) and clean `TruncateSingleLine(..., 34)` ellipses (full reagent list remains visible on hover tooltip), permanently eliminating multi-line mats collision with recipe names or adjacent rows.
+  - Centered the drawer cleanly (`CENTER, UIParent, CENTER, 40, 10`) with explicit `SetClampedToScreen(true)` + `SetClampRectInsets(0, 0, 0, 0)` so the right edge never clips off-screen on compact UI scales.
+
 ## 1.5.0 (2026-12-20 — Any-Zone Barking, Auto-City Turn-On, Auto-Pause/Resume & ForeverPort-Style Status Pill — FU-115, ERR-099)
 
 - **Fixed `ERR-099` (Barking Shutting Off Permanently Outside Cities on Combat or Instance Entry — `ForeverBarkerCore.lua`):**
